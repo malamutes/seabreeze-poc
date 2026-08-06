@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+_sample_*.json
+_marine_*.json
+.env
+*.cfg
+bom704pngcfg
+ftp_listing.txt
+ftp_downloads/
