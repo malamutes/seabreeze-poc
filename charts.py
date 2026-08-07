@@ -13,6 +13,10 @@ from scipy.signal import find_peaks
 from data_sources import ForecastBundle
 
 
+def _attribution(bundle: ForecastBundle) -> str:
+    return bundle.meta.get("plot_attribution", "Open-Meteo")
+
+
 def _style_axes(ax, ylabel_left: str, ylabel_right: str | None = None, ax2=None):
     ax.set_ylabel(ylabel_left, fontsize=10)
     ax.grid(True, linestyle="--", alpha=0.35)
@@ -102,7 +106,7 @@ def plot_wind_wave(bundle: ForecastBundle, out: Path | None = None):
     _style_axes(ax, "Wave Height - Metres", "Wind Speed - kn", ax2)
     _day_ticks(ax, df["time"])
     ax.set_title("7 day wind & wave forecast for Perth (Coastal)", loc="left", fontsize=12, pad=10)
-    fig.text(0.99, 0.02, "Open-Meteo", ha="right", fontsize=8, color="#888888")
+    fig.text(0.99, 0.02, _attribution(bundle), ha="right", fontsize=8, color="#888888")
     fig.tight_layout()
     if out:
         fig.savefig(out, bbox_inches="tight")
@@ -135,7 +139,7 @@ def plot_wave_period(bundle: ForecastBundle, out: Path | None = None):
     _style_axes(ax, "Wave Height - Metres", "Wave Period - Second", ax2)
     _day_ticks(ax, m["time"])
     ax.set_title("7 day wave height/dir/period forecast for Perth (Coastal)", loc="left", fontsize=12)
-    fig.text(0.99, 0.02, "Open-Meteo", ha="right", fontsize=8, color="#888888")
+    fig.text(0.99, 0.02, _attribution(bundle), ha="right", fontsize=8, color="#888888")
     fig.tight_layout()
     if out:
         fig.savefig(out, bbox_inches="tight")
@@ -189,11 +193,11 @@ def plot_tides(bundle: ForecastBundle, out: Path | None = None):
     fig.text(
         0.01,
         0.02,
-        "Note: Open-Meteo sea level ≠ BOM tide-table datum; timing/shape only for PoC.",
+        "Note: ECMWF/Open-Meteo sea level ≠ BOM tide-table datum; timing/shape only for PoC.",
         fontsize=7,
         color="#666666",
     )
-    fig.text(0.99, 0.02, "Open-Meteo", ha="right", fontsize=8, color="#888888")
+    fig.text(0.99, 0.02, _attribution(bundle), ha="right", fontsize=8, color="#888888")
     fig.tight_layout()
     if out:
         fig.savefig(out, bbox_inches="tight")
@@ -235,7 +239,7 @@ def plot_temperature(bundle: ForecastBundle, out: Path | None = None):
     _style_axes(ax, "Temperature - °C", "Temperature - °C", ax2)
     _day_ticks(ax, w["time"])
     ax.set_title("7 day temperature forecast for Perth (Coastal)", loc="left", fontsize=12)
-    fig.text(0.99, 0.02, "Open-Meteo", ha="right", fontsize=8, color="#888888")
+    fig.text(0.99, 0.02, _attribution(bundle), ha="right", fontsize=8, color="#888888")
     fig.tight_layout()
     if out:
         fig.savefig(out, bbox_inches="tight")
@@ -254,7 +258,7 @@ def plot_rain(bundle: ForecastBundle, out: Path | None = None):
     _style_axes(ax, "Rain - % Chance", "Rain - mm", ax2)
     _day_ticks(ax, w["time"])
     ax.set_title("7 day rain forecast for Perth (Coastal)", loc="left", fontsize=12)
-    fig.text(0.99, 0.02, "Open-Meteo", ha="right", fontsize=8, color="#888888")
+    fig.text(0.99, 0.02, _attribution(bundle), ha="right", fontsize=8, color="#888888")
     fig.tight_layout()
     if out:
         fig.savefig(out, bbox_inches="tight")
